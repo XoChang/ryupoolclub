@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /comprobantes/{allPaths=**} {
+      allow read: if false;  // solo Cloud Functions (Admin SDK) o URLs firmadas de corta duración
+      allow write: if false; // la subida ocurre server-side dentro de la Cloud Function
+    }
+    match /catalogo/{allPaths=**} {
+      allow read: if true;   // fotos de mesas son públicas
+      allow write: if false; // solo se suben desde el panel admin vía Cloud Function
+    }
+  }
+}

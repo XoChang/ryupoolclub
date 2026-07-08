@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // El cliente (SPA) nunca escribe directo a Firestore: todo pasa por Cloud Functions
+    // usando el Admin SDK (que ignora estas reglas). Estas reglas solo protegen contra
+    // lecturas/escrituras directas desde el navegador con las credenciales del SDK web.
+    match /tiposMesa/{mesaId} {
+      allow read: if resource.data.activa == true;
+      allow write: if false;
+    }
+    match /reservas/{reservaId} {
+      allow read, write: if false;
+    }
+    match /reservaSlots/{slotId} {
+      allow read, write: if false;
+    }
+    match /notificacionesLog/{id} {
+      allow read, write: if false;
+    }
+    match /sesionesEnVivo/{id} {
+      allow read, write: if false;
+    }
+    match /clientesMeta/{telefono} {
+      allow read, write: if false;
+    }
+    match /auditLog/{id} {
+      allow read, write: if false;
+    }
+    match /inventario/{id} {
+      allow read, write: if false;
+    }
+    match /inventarioMovimientos/{id} {
+      allow read, write: if false;
+    }
+    match /ventas/{id} {
+      allow read, write: if false;
+    }
+  }
+}

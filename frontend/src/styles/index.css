@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: theme('colors.background');
+  }
+
+  body {
+    position: relative;
+  }
+
+  /* Grano sutil sobre todo el sitio — atmósfera de papel, no ruido decorativo llamativo */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: theme('backgroundImage.grain');
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  ::selection {
+    background-color: theme('colors.accent.DEFAULT');
+    color: theme('colors.textPrimary');
+  }
+
+  :focus-visible {
+    outline: 1.5px solid theme('colors.gold.DEFAULT');
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme('colors.background');
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: theme('colors.mahogany');
+    border-radius: 999px;
+    border: 2px solid theme('colors.background');
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
